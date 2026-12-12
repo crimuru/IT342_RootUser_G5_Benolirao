@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CalendarDays, Clock, Plus, TrendingUp, XCircle, AlertCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom"; 
@@ -65,13 +65,8 @@ const Dashboard = () => {
     setUser(storedUser);
   }, [navigate]);
 
-  useEffect(() => {
-    if (user?.id) {
-      fetchDashboardData();
-    }
-  }, [user]);
-
-  const fetchDashboardData = async () => {
+  const fetchDashboardData = useCallback(async () => {
+    if (!user?.id) return;
     try {
       // 🚀 REFACTORED: One clean API call to the Facade endpoint
       const response = await fetch(`${API_BASE_URL}/api/dashboard/${user.id}`);
@@ -85,7 +80,13 @@ const Dashboard = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [user?.id]);
+
+  useEffect(() => {
+    if (user?.id) {
+      fetchDashboardData();
+    }
+  }, [user?.id, fetchDashboardData]);
 
   const openCancelModal = (id) => {
     setSelectedId(id);

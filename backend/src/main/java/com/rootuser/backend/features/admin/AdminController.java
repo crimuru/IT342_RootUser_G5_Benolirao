@@ -15,7 +15,7 @@ import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/admin")
-@CrossOrigin(origins = {"http://localhost:3000", "https://rootuser-web-zt2i.onrender.com"})
+@CrossOrigin(origins = {"http://localhost:3000", "https://rootuser-web-zt2i.onrender.com", "https://rootuser-web.vercel.app"})
 public class AdminController {
 
     private final UserRepository userRepository;

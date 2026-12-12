@@ -24,3 +24,5 @@ yarn-error.log*
 # Ignore Java crash logs
 hs_err_pid*
 replay_pid*
+.vercel
+.env*
